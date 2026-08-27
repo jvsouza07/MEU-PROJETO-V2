@@ -1,0 +1,11 @@
+1. Como as responsabilidades foram distribuídas entre os objetos?
+A classe `Turma` gerencia o período letivo e sua lista de ofertas. A `OfertaDisciplina` faz a ponte entre a turma, a disciplina e as matrículas daquela oferta específica. O `Aluno` é responsável por guardar seu próprio histórico de matrículas e validar seu status de aprovação. A `Matricula` une o aluno à oferta e controla o estado final (Pendente, Aprovado, Reprovado).
+
+2. Como o sistema representa as disciplinas ofertadas por uma turma?
+As disciplinas ofertadas são representadas pela classe `OfertaDisciplina`. A classe `Turma` possui uma coleção (`List<OfertaDisciplina>`) que armazena essas ofertas. Para evitar duplicidade, o método `ofertarDisciplina` na `Turma` verifica se a disciplina já existe na lista antes de adicioná-la, lançando uma `IllegalArgumentException` caso já esteja lá.
+
+3. Como sua implementação impede uma nova matrícula após aprovação na mesma disciplina?
+A validação ocorre antes de efetivar a matrícula na classe `OfertaDisciplina`. O método chama `aluno.temAprovacaoEm(disciplina)`. Esse método varre o histórico dentro da classe `Aluno` e, se encontrar a mesma disciplina com o status `ResultadoAcademico.APROVADO`, o sistema lança uma `IllegalStateException`, bloqueando a operação.
+
+4. Qual decisão de design da implementação você considera mais importante?
+A decisão central foi delegar a responsabilidade de verificar a aprovação prévia para a própria classe `Aluno`. Como o aluno é o detentor do seu histórico, isso mantém a alta coesão do modelo de domínio e garante um encapsulamento eficiente para evitar que classes externas precisem quebrar a privacidade dos dados para fazer validações.
