@@ -1,0 +1,29 @@
+package br.edu.sistemaacademico.domain;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class OfertaDisciplina {
+    private Turma turma;
+    private Disciplina disciplina;
+    private final List<Matricula> matriculas = new ArrayList<>();
+
+    public OfertaDisciplina(Turma turma, Disciplina disciplina) {
+        this.turma = turma;
+        this.disciplina = disciplina;
+    }
+
+    public Turma getTurma() { return turma; }
+    public Disciplina getDisciplina() { return disciplina; }
+    public List<Matricula> getMatriculas() { return Collections.unmodifiableList(matriculas); }
+
+    public Matricula matricular(Aluno aluno) {
+        if (aluno.temAprovacaoEm(this.disciplina)) throw new IllegalStateException("Já aprovado.");
+        if (matriculas.stream().anyMatch(m -> m.getAluno().equals(aluno))) throw new IllegalArgumentException("Já matriculado.");
+        
+        Matricula nova = new Matricula(aluno, this);
+        matriculas.add(nova);
+        aluno.adicionarMatricula(nova);
+        return nova;
+    }
+}

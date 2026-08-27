@@ -1,0 +1,27 @@
+package br.edu.sistemaacademico.domain;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Aluno {
+    private String ra, nome;
+    private final List<Matricula> historico = new ArrayList<>();
+
+    public Aluno(String ra, String nome) {
+        this.ra = ra;
+        this.nome = nome;
+    }
+
+    public String getRa() { return ra; }
+    public String getNome() { return nome; }
+    public List<Matricula> getHistorico() { return Collections.unmodifiableList(historico); }
+
+    public void adicionarMatricula(Matricula matricula) { this.historico.add(matricula); }
+
+    public boolean temAprovacaoEm(Disciplina disciplina) {
+        return historico.stream().anyMatch(m -> 
+            m.getOfertaDisciplina().getDisciplina().equals(disciplina) && 
+            m.getResultado() == ResultadoAcademico.APROVADO
+        );
+    }
+}

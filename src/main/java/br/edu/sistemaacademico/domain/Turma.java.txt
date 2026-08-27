@@ -1,0 +1,27 @@
+package br.edu.sistemaacademico.domain;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Turma {
+    private String codigo, periodoLetivo;
+    private final List<OfertaDisciplina> ofertas = new ArrayList<>();
+
+    public Turma(String codigo, String periodoLetivo) {
+        this.codigo = codigo;
+        this.periodoLetivo = periodoLetivo;
+    }
+
+    public String getCodigo() { return codigo; }
+    public String getPeriodoLetivo() { return periodoLetivo; }
+    public List<OfertaDisciplina> getOfertas() { return Collections.unmodifiableList(ofertas); }
+
+    public OfertaDisciplina ofertarDisciplina(Disciplina disciplina) {
+        if (ofertas.stream().anyMatch(o -> o.getDisciplina().equals(disciplina))) {
+            throw new IllegalArgumentException("Disciplina já ofertada.");
+        }
+        OfertaDisciplina oferta = new OfertaDisciplina(this, disciplina);
+        ofertas.add(oferta);
+        return oferta;
+    }
+}
